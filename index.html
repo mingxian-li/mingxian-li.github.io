@@ -52,6 +52,22 @@ strong { font-weight:700; }
 .pub-content .author { font-size:17px; line-height:1.45; }
 .periodical { font-style:italic; margin:7px 0 3px; }
 .pub-summary { margin:7px 0; }
+#seechem { scroll-margin-top:24px; margin-top:12px; }
+#seechem summary { cursor:pointer; color:var(--heading); font-weight:700; padding:5px 0; }
+.seechem-brief { margin-top:8px; padding:clamp(16px, 4vw, 32px); background:var(--paper); border-top:3px solid #0a8779; font:16px/1.55 system-ui,sans-serif; }
+.seechem-brief h4 { color:var(--heading); margin:0 0 12px; font-size:clamp(25px, 4vw, 38px); line-height:1.12; letter-spacing:-.025em; }
+.seechem-brief h5 { color:var(--heading); margin:20px 0 6px; font-size:17px; }
+.seechem-links { display:flex; flex-wrap:wrap; gap:8px 18px; margin:16px 0; }
+.seechem-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; border-block:1px solid var(--line); padding:16px 0; margin:16px 0; }
+.seechem-stats div { display:flex; flex-direction:column-reverse; justify-content:flex-end; }
+.seechem-stats dt, .seechem-brief figcaption { font-size:13px; }
+.seechem-stats dd { margin:0; font-size:clamp(23px,4vw,34px); font-weight:700; color:var(--heading); line-height:1.15; }
+.seechem-stages { padding-left:1.4em; }
+.seechem-stages li + li { margin-top:6px; }
+.seechem-brief figure { margin:20px 0 0; }
+.seechem-brief figure img { display:block; width:100%; height:auto; background:#fff; border:1px solid var(--line); }
+.seechem-brief figcaption { margin-top:8px; }
+@media(max-width:640px) { .seechem-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .exp-detail,.entry-meta { color:var(--text); }
 .exp-period { font-style:italic; margin-bottom:5px; }
 .research-status { font-style:italic; }
@@ -130,8 +146,42 @@ button { font:inherit; color:var(--text); cursor:pointer; }
                 <h3 class="entry-title">SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models</h3>
                 <p class="author"><strong>Mingxian Li<sup>*</sup></strong>, Kun Xiang<sup>*</sup>, Xiao Dong<sup>*</sup>, Haoyuan Li, Zhao Zhen-Hua, Jingbin Tan, Terry Jingchen Zhang, Haiyang Hu, Yangle Fang, Kunkun Liu, Changzheng Zhang, Dandan Tu, Xiaodan Liang</p>
                 <p class="pub-summary">A diagnostic benchmark for grounding 3D molecular geometry and applying chemical rules within shared molecular contexts.</p>
-                <p class="periodical">Under Review · AAAI 2027</p>
+                <p class="periodical">AAAI 2027 · Main Technical Track</p>
                 <p class="exp-detail"><sup>*</sup> Equal contribution.</p>
+                <details id="seechem">
+                  <summary>Explore the SeeChem benchmark</summary>
+                  <div class="seechem-brief">
+                    <h4>From molecular geometry to chemical reasoning</h4>
+                    <p>SeeChem tests whether vision-language models can interpret a 3D molecular view, apply a chemical rule, and combine the two to answer a question.</p>
+                    <nav class="seechem-links" aria-label="SeeChem resources">
+                      <a href="https://seechem.github.io/assets/seechem-paper.pdf">Paper (PDF)</a>
+                      <a href="https://seechem.github.io/">Project page</a>
+                      <a href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem">Hugging Face dataset</a>
+                      <a href="https://github.com/seechem/SeeChem">GitHub</a>
+                      <a href="https://github.com/seechem/SeeChem/releases/tag/evaluation-data">Evaluation archive</a>
+                    </nav>
+                    <dl class="seechem-stats">
+                      <div><dt>Questions</dt><dd>5,421</dd></div>
+                      <div><dt>Molecular parents</dt><dd>320</dd></div>
+                      <div><dt>Reasoning tasks</dt><dd>5</dd></div>
+                      <div><dt>Models evaluated</dt><dd>13</dd></div>
+                    </dl>
+                    <h5>Why it matters</h5>
+                    <p>A wrong answer can come from misreading the molecule, applying the wrong rule, or failing to combine the two. Questions tied to the same molecular structure let SeeChem probe each step.</p>
+                    <h5>What each stage tests</h5>
+                    <ol class="seechem-stages">
+                      <li><strong>Spatial perception.</strong> Identify the relevant spatial relations in a rendered molecular view.</li>
+                      <li><strong>Rule application.</strong> Apply the chemical principle required by the task.</li>
+                      <li><strong>Integrated reasoning.</strong> Use both the geometry and the rule to reach a chemical conclusion.</li>
+                    </ol>
+                    <h5>What the paper found</h5>
+                    <p>In the stage-wise analysis, spatial-relation identification was the most common first point of failure. <a href="https://seechem.github.io/#results">See the reported results</a>.</p>
+                    <figure>
+                      <a href="https://seechem.github.io/assets/benchmark.pdf"><img src="https://seechem.github.io/assets/benchmark.svg" alt="SeeChem benchmark composition, three diagnostic stages, and data construction pipeline" loading="lazy" decoding="async"></a>
+                      <figcaption>Figure 2 from the paper. <a href="https://seechem.github.io/assets/benchmark.pdf">Open the vector PDF</a>.</figcaption>
+                    </figure>
+                  </div>
+                </details>
               </article>
             </li>
           </ol>
@@ -143,8 +193,8 @@ button { font:inherit; color:var(--text); cursor:pointer; }
             <h3 class="entry-title">HCP Lab, Sun Yat-sen University</h3>
             <p class="entry-meta">Supervised by <strong><a href="https://scholar.google.com/citations?user=voxznZAAAAAJ&amp;hl=zh-CN&amp;oi=ao">Xiaodan Liang</a></strong> and <strong><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=jXLkbw8AAAAJ">Xiao Dong</a></strong></p>
             <p class="exp-period">Mar. 2026 – Sep. 2026</p>
-            <p><strong>SeeChem: 3D Molecular Reasoning in VLMs.</strong> Developed a benchmark with <strong>5,065 questions across 320 molecular instances and five tasks</strong>, and <strong>SeeChem-Data</strong> for verifiable supervision. Built <strong>EasySeeChem-VLM</strong> by integrating <strong>Uni-Mol2</strong> into <strong>Qwen3-VL-8B</strong>; evaluated it alongside <strong>nine external VLMs</strong>.</p>
-            <p class="research-status">Manuscript under review at AAAI 2027; advanced to Phase 2 review.</p>
+            <p><strong>SeeChem: 3D Molecular Reasoning in VLMs.</strong> Developed a benchmark with <strong>5,421 questions across 320 molecular parents and five tasks</strong>, and <strong>SeeChem-Data</strong> for verifiable supervision. Built <strong>EasySeeChem-VLM</strong> by integrating <strong>Uni-Mol2</strong> into <strong>Qwen3-VL-8B</strong>; evaluated it alongside <strong>nine external VLMs</strong>.</p>
+            <p class="research-status">SeeChem was accepted to the AAAI 2027 Main Technical Track.</p>
           </article>
           <article class="card" id="reactworld">
             <h3 class="entry-title">HCP Lab, Sun Yat-sen University</h3>
