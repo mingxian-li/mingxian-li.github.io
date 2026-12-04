@@ -1,0 +1,18 @@
+.DS_Store
+Thumbs.db
+
+# Local editor files
+.idea/
+.vscode/
+
+# macOS metadata
+._*
+
+# Private recordings, analysis and local Python artifacts
+__pycache__/
+*.pyc
+.env
+node_modules/
+recordings/
+insights.json
+homepage-session*.json
