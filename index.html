@@ -52,9 +52,17 @@ strong { font-weight:700; }
 .pub-content .author { font-size:17px; line-height:1.45; }
 .periodical { font-style:italic; margin:7px 0 3px; }
 .pub-summary { margin:7px 0; }
-#seechem { scroll-margin-top:24px; margin-top:12px; }
-#seechem summary { cursor:pointer; color:var(--heading); font-weight:700; padding:5px 0; }
-.seechem-brief { margin-top:8px; padding:clamp(16px, 4vw, 32px); background:var(--paper); border-top:3px solid #0a8779; font:16px/1.55 system-ui,sans-serif; }
+#seechem { scroll-margin-top:24px; }
+.seechem-trigger { color:var(--link); background:none; border:0; padding:0; text-decoration:underline; text-underline-offset:2px; }
+.seechem-trigger:hover { text-decoration-thickness:2px; }
+.seechem-dialog { width:min(900px, calc(100% - 32px)); max-width:none; max-height:calc(100dvh - 32px); padding:0; border:1px solid var(--line); border-radius:10px; color:var(--text); background:var(--paper); box-shadow:0 20px 70px #0005; overflow:auto; overscroll-behavior:contain; }
+.seechem-dialog::backdrop { background:#121212b8; }
+html:has(.seechem-dialog[open]) { overflow:hidden; }
+.seechem-dialog-bar { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px clamp(16px, 5vw, 44px); background:var(--paper); border-bottom:1px solid var(--line); z-index:1; font:600 14px/1.3 system-ui,sans-serif; }
+.seechem-dialog-bar form { margin:0; }
+.seechem-close { display:grid; place-items:center; width:44px; height:44px; background:var(--paper); border:1px solid var(--line); border-radius:5px; font:26px/1 system-ui,sans-serif; }
+.seechem-close:hover { background:var(--bg); }
+.seechem-brief { padding:clamp(20px, 5vw, 44px); font:16px/1.55 system-ui,sans-serif; }
 .seechem-brief h4 { color:var(--heading); margin:0 0 12px; font-size:clamp(25px, 4vw, 38px); line-height:1.12; letter-spacing:-.025em; }
 .seechem-brief h5 { color:var(--heading); margin:20px 0 6px; font-size:17px; }
 .seechem-links { display:flex; flex-wrap:wrap; gap:8px 18px; margin:16px 0; }
@@ -123,7 +131,7 @@ button { font:inherit; color:var(--text); cursor:pointer; }
         <p>My research interests are <strong>multimodal reasoning, 3D spatial intelligence, and AI for Science</strong>. I study how vision-language models connect 3D molecular geometry with chemical rules, with a focus on diagnosing reasoning failures and improving geometry-aware scientific reasoning.</p>
         <p class="recent-work">My research includes:</p>
         <ul>
-          <li><strong>3D Molecular Reasoning:</strong> <a href="#publications">SeeChem</a>, a diagnostic benchmark, and <a href="#experience">EasySeeChem-VLM</a>, a geometry-enhanced vision-language model.</li>
+          <li><strong>3D Molecular Reasoning:</strong> <button type="button" class="seechem-trigger" data-open-seechem aria-haspopup="dialog">SeeChem</button>, a diagnostic benchmark, and <a href="#experience">EasySeeChem-VLM</a>, a geometry-enhanced vision-language model.</li>
           <li><strong>Geometric Reaction World Models:</strong> <a href="#reactworld">ReactWorld</a>, exploring non-autoregressive models for condition-driven reaction product prediction and 3D transition generation.</li>
           <li><strong>Chemistry Benchmark and Data Synthesis:</strong> <a href="#projects">Sun Yat-sen University–Huawei collaboration</a> on advanced university and competition chemistry.</li>
         </ul>
@@ -142,46 +150,13 @@ button { font:inherit; color:var(--text); cursor:pointer; }
         <div class="section-body publications">
           <ol class="bibliography">
             <li>
-              <article class="pub-content">
+              <article class="pub-content" id="seechem">
                 <h3 class="entry-title">SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models</h3>
                 <p class="author"><strong>Mingxian Li<sup>*</sup></strong>, Kun Xiang<sup>*</sup>, Xiao Dong<sup>*</sup>, Haoyuan Li, Zhao Zhen-Hua, Jingbin Tan, Terry Jingchen Zhang, Haiyang Hu, Yangle Fang, Kunkun Liu, Changzheng Zhang, Dandan Tu, Xiaodan Liang</p>
                 <p class="pub-summary">A diagnostic benchmark for grounding 3D molecular geometry and applying chemical rules within shared molecular contexts.</p>
                 <p class="periodical">AAAI 2027 · Main Technical Track</p>
                 <p class="exp-detail"><sup>*</sup> Equal contribution.</p>
-                <details id="seechem">
-                  <summary>Explore the SeeChem benchmark</summary>
-                  <div class="seechem-brief">
-                    <h4>From molecular geometry to chemical reasoning</h4>
-                    <p>SeeChem tests whether vision-language models can interpret a 3D molecular view, apply a chemical rule, and combine the two to answer a question.</p>
-                    <nav class="seechem-links" aria-label="SeeChem resources">
-                      <a href="https://seechem.github.io/assets/seechem-paper.pdf">Paper (PDF)</a>
-                      <a href="https://seechem.github.io/">Project page</a>
-                      <a href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem">Hugging Face dataset</a>
-                      <a href="https://github.com/seechem/SeeChem">GitHub</a>
-                      <a href="https://github.com/seechem/SeeChem/releases/tag/evaluation-data">Evaluation archive</a>
-                    </nav>
-                    <dl class="seechem-stats">
-                      <div><dt>Questions</dt><dd>5,421</dd></div>
-                      <div><dt>Molecular parents</dt><dd>320</dd></div>
-                      <div><dt>Reasoning tasks</dt><dd>5</dd></div>
-                      <div><dt>Models evaluated</dt><dd>13</dd></div>
-                    </dl>
-                    <h5>Why it matters</h5>
-                    <p>A wrong answer can come from misreading the molecule, applying the wrong rule, or failing to combine the two. Questions tied to the same molecular structure let SeeChem probe each step.</p>
-                    <h5>What each stage tests</h5>
-                    <ol class="seechem-stages">
-                      <li><strong>Spatial perception.</strong> Identify the relevant spatial relations in a rendered molecular view.</li>
-                      <li><strong>Rule application.</strong> Apply the chemical principle required by the task.</li>
-                      <li><strong>Integrated reasoning.</strong> Use both the geometry and the rule to reach a chemical conclusion.</li>
-                    </ol>
-                    <h5>What the paper found</h5>
-                    <p>In the stage-wise analysis, spatial-relation identification was the most common first point of failure. <a href="https://seechem.github.io/#results">See the reported results</a>.</p>
-                    <figure>
-                      <a href="https://seechem.github.io/assets/benchmark.pdf"><img src="https://seechem.github.io/assets/benchmark.svg" alt="SeeChem benchmark composition, three diagnostic stages, and data construction pipeline" loading="lazy" decoding="async"></a>
-                      <figcaption>Figure 2 from the paper. <a href="https://seechem.github.io/assets/benchmark.pdf">Open the vector PDF</a>.</figcaption>
-                    </figure>
-                  </div>
-                </details>
+                <button type="button" class="seechem-trigger" data-open-seechem aria-haspopup="dialog">Explore the SeeChem benchmark</button>
               </article>
             </li>
           </ol>
@@ -293,6 +268,61 @@ button { font:inherit; color:var(--text); cursor:pointer; }
         document.body.append(controls);
       };
       document.body.append(tracker);
+    }
+  </script>
+  <dialog class="seechem-dialog" id="seechem-dialog" aria-labelledby="seechem-dialog-title">
+    <div class="seechem-dialog-bar">
+      <span>SeeChem · AAAI 2027</span>
+      <form method="dialog">
+        <button type="submit" class="seechem-close" aria-label="Close SeeChem overview" autofocus>×</button>
+      </form>
+    </div>
+    <div class="seechem-brief">
+      <h4 id="seechem-dialog-title">From molecular geometry to chemical reasoning</h4>
+      <p>SeeChem tests whether vision-language models can interpret a 3D molecular view, apply a chemical rule, and combine the two to answer a question.</p>
+      <nav class="seechem-links" aria-label="SeeChem resources">
+        <a href="https://seechem.github.io/assets/seechem-paper.pdf">Paper (PDF)</a>
+        <a href="https://seechem.github.io/">Project page</a>
+        <a href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem">Hugging Face dataset</a>
+        <a href="https://github.com/seechem/SeeChem">GitHub</a>
+      </nav>
+      <dl class="seechem-stats">
+        <div><dt>Questions</dt><dd>5,421</dd></div>
+        <div><dt>Molecular parents</dt><dd>320</dd></div>
+        <div><dt>Reasoning tasks</dt><dd>5</dd></div>
+        <div><dt>Models evaluated</dt><dd>13</dd></div>
+      </dl>
+      <h5>Why it matters</h5>
+      <p>A wrong answer can come from misreading the molecule, applying the wrong rule, or failing to combine the two. Questions tied to the same molecular structure let SeeChem probe each step.</p>
+      <h5>What each stage tests</h5>
+      <ol class="seechem-stages">
+        <li><strong>Spatial perception.</strong> Identify the relevant spatial relations in a rendered molecular view.</li>
+        <li><strong>Rule application.</strong> Apply the chemical principle required by the task.</li>
+        <li><strong>Integrated reasoning.</strong> Use both the geometry and the rule to reach a chemical conclusion.</li>
+      </ol>
+      <h5>What the paper found</h5>
+      <p>In the stage-wise analysis, spatial-relation identification was the most common first point of failure. <a href="https://seechem.github.io/#results">See the reported results</a>.</p>
+      <figure>
+        <a href="https://seechem.github.io/assets/benchmark.pdf"><img src="https://seechem.github.io/assets/benchmark.svg" alt="SeeChem benchmark composition, three diagnostic stages, and data construction pipeline" loading="lazy" decoding="async"></a>
+        <figcaption>Figure 2 from the paper. <a href="https://seechem.github.io/assets/benchmark.pdf">Open the vector PDF</a>.</figcaption>
+      </figure>
+    </div>
+  </dialog>
+  <script>
+    {
+      const overview = document.getElementById('seechem-dialog');
+      const openOverview = () => {
+        overview.showModal();
+        overview.scrollTop = 0;
+      };
+
+      document.querySelectorAll('[data-open-seechem]').forEach((trigger) => {
+        trigger.addEventListener('click', openOverview);
+      });
+
+      if (location.hash === '#seechem') {
+        openOverview();
+      }
     }
   </script>
 </body>
